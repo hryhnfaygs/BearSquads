@@ -109,37 +109,65 @@ function renderMarchCards(marchPlan, R, totalSentI, totalSentL, totalSentM, I_re
         const totalK = Math.round(I + L + M);
         const I_display = Math.round(I), L_display = Math.round(L), M_display = Math.round(M);
 
-        let heroName = '--', heroClass = 'text-gray-500 italic';
-        if (type === 'LEADER') { heroName = 'MAIN HERO (Rally Leader)'; heroClass = 'text-red-300 font-extrabold'; }
+        // Hero Name
+        let heroName = '--';
+        if (type === 'LEADER') heroName = 'Rally Leader';
         else if (type === 'JOINER') {
-            if (joinerBuffIndex < FIXED_BUFF_HEROES.length) {
-                heroName = FIXED_BUFF_HEROES[joinerBuffIndex]; heroClass = 'text-orange-300 font-semibold';
-                joinerBuffIndex++;
-            } else { heroName = 'NO BUFF HERO'; heroClass = 'text-gray-400 italic'; }
+            heroName = joinerBuffIndex < FIXED_BUFF_HEROES.length ? FIXED_BUFF_HEROES[joinerBuffIndex++] : 'No Buff Hero';
         }
 
-        let strategyTip = '';
-        let statusClass = 'bg-gray-800 text-gray-500';
-        const deficit = R - totalK;
-        if (totalK <= 0) { strategyTip = 'Troops COMPLETELY DEPLETED.'; statusClass = 'bg-red-900/50 text-red-300'; }
-        else if (deficit <= 0) { strategyTip = `FULL capacity (${formatter.format(R)}) achieved.`; statusClass = 'bg-green-900/50 text-green-300'; }
-        else { strategyTip = `March ${formatter.format(deficit)} troops short.`; statusClass = 'bg-yellow-900/50 text-yellow-300'; }
+        // Status
+        let statusText = '';
+        if (totalK <= 0) statusText = 'Troops depleted';
+        else if (totalK >= R) statusText = 'Full capacity';
+        else statusText = `Short ${formatter.format(R - totalK)}`;
 
+        // Border colors by type
+        let borderColor = 'border-gray-200';
+        if (totalK <= 0) borderColor = 'border-b-red-500';
+        else if (type === 'LEADER') borderColor = 'border-b-yellow-500';
+        else if (type === 'JOINER') borderColor = 'border-b-blue-500';
+
+        // Create card
         const card = document.createElement('div');
-        card.className = `bg-gray-800 p-4 rounded-xl shadow-md ${statusClass}`;
+        card.className = `p-5 bg-white rounded-md shadow border border-gray-200 border-b-4 ${borderColor}`;
+
         card.innerHTML = `
-            <div class="flex justify-between mb-2">
-                <span class="font-bold text-emerald-400">Rally #${k}</span>
-                <span class="${type === 'LEADER' ? 'text-red-300' : 'text-blue-300'} font-bold">${type}</span>
+            <div class="flex justify-between items-center mb-2">
+                <span class="font-semibold">Rally #${k}</span>
+                <span class="text-sm">${type}</span>
             </div>
-            <div class="mb-1"><span class="${heroClass}">Hero: ${heroName}</span></div>
-            <div class="flex justify-between text-sm">
-                <span class="text-red-300">Inf: ${formatter.format(I_display)}</span>
-                <span class="text-blue-300">Lan: ${formatter.format(L_display)}</span>
-                <span class="text-yellow-300">Mar: ${formatter.format(M_display)}</span>
+            <div class="mb-2 text-gray-800">Hero: ${heroName}</div>
+            <div class="flex justify-between text-gray-700 text-sm mb-2">
+                <span>Inf: ${formatter.format(I_display)}</span>
+                <span>Lan: ${formatter.format(L_display)}</span>
+                <span>Mar: ${formatter.format(M_display)}</span>
             </div>
-            <div class="mt-2 text-xs">${strategyTip}</div>
+            <div class="text-gray-500 text-xs">${statusText}</div>
         `;
+
         planCards.appendChild(card);
     });
+
+    // --- Leftover Troops Summary ---
+    const hasLeftovers = I_remaining > 0 || L_remaining > 0 || M_remaining > 0;
+    const leftoverCard = document.createElement('div');
+    leftoverCard.className = `mt-6 p-5 rounded-md  bg-white  text-sm`;
+
+    if (hasLeftovers) {
+        leftoverCard.innerHTML = `
+            <div class="font-semibold mb-1 text-gray-800">Troops Remaining:</div>
+            <div class="flex justify-between text-gray-700">
+                <span>Inf: ${formatter.format(I_remaining)}</span>
+                <span>Lan: ${formatter.format(L_remaining)}</span>
+                <span>Mar: ${formatter.format(M_remaining)}</span>
+            </div>
+        `;
+    } else {
+        leftoverCard.innerHTML = `<div class="font-semibold text-center text-gray-700">All troops allocated</div>`;
+    }
+
+    planCards.appendChild(leftoverCard);
 }
+
+

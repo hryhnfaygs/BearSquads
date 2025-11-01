@@ -1,117 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bear Squads</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script type="module" src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
-        :root {
-            --primary-color: #10b981;
-            --secondary-color: #3b82f6;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #111827;
-            color: #e5e7eb;
-            min-height: 100vh;
-        }
-        .card {
-            background-color: #1f2937;
-            border-top: 4px solid var(--primary-color);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.3);
-        }
-        .btn-primary {
-            background-color: var(--primary-color);
-            color: #1f2937;
-            font-weight: 800;
-            transition: background-color 0.2s, transform 0.1s;
-        }
-        .btn-primary:hover {
-            background-color: #059669;
-            transform: translateY(-1px);
-        }
-        input[type="number"], input[type="text"], select {
-            background-color: #374151;
-            border: 1px solid #4b5563;
-            color: #f3f4f6;
-        }
-        input[type="number"]:focus, input[type="text"]:focus, select:focus {
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 1px var(--secondary-color);
-        }
-    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindplus/elements@1" type="module"></script>
 </head>
-<body class="p-4 sm:p-8">
 
-    <header class="text-center mb-10">
-        <h1 class="text-4xl sm:text-5xl font-extrabold text-white mb-2">Bear Squads</h1>
-        <p class="text-gray-400">Calculates marches sequentially using available troops. (Ratio: 20/40/40)</p>
-    </header>
+<body class="p-4 sm:p-8 bg-gray-50 text-gray-900">
+    <div class="mb-10 text-center">
+        <div class="min-w-0 flex-1">
+            <h2 class="text-2xl/7 font-bold text-gray-900 sm:truncate sm:text-3xl sm:tracking-tight">Bear squads</h2>
+            <p class="text-gray-600 ">Calculates marches sequentially using available troops. (Ratio: 20/40/40)</p>
+        </div>
+    </div>
 
-    <main class="max-w-4xl mx-auto grid grid-cols-1 gap-10">
+    <main class="max-w-4xl mx-auto grid grid-cols-1 gap-10 ">
 
         <!-- Input Parameters -->
-        <section class="card p-6 rounded-xl border-t-4 border-blue-500">
-            <h2 class="text-2xl font-bold mb-4 text-blue-400 flex items-center">
-                <i data-lucide="calculator" class="w-6 h-6 mr-2"></i> Squad Info
-            </h2>
+        <section class="bg-white p-6 rounded-md shadow-md">
+            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                <i data-lucide="sigma" class="w-5 h-5 mr-2"></i>Enter Your Troops
+            </h3>
+
             <div class="space-y-4">
+                <h4 class="text-lg font-semibold text-gray-800 pt-4 border-t border-gray-200">Rally Settings
+                </h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label for="march_capacity" class="block text-sm font-medium text-orange-400">March Size</label>
-                        <input type="number" id="march_capacity" placeholder="50,000" min="0" class="mt-1 block w-full rounded-lg p-3">
+                        <label for="march_capacity" class="block text-sm font-medium text-gray-700">March Size (Maximum
+                            or Desired)</label>
+                        <input type="number" id="march_capacity" placeholder="50,000" min="0"
+                            class="mt-1 block w-full rounded-md p-3 border border-gray-300 focus:ring-blue-500 focus:border-blue-500">
                     </div>
                     <div>
-                        <label for="total_marches" class="block text-sm font-medium text-orange-400">Rally #</label>
-                        <input type="number" id="total_marches" placeholder="5" min="1" class="mt-1 block w-full rounded-lg p-3">
+                        <label for="total_marches" class="block text-sm font-medium text-gray-700"># of Rallies</label>
+                        <input type="number" id="total_marches" placeholder="5" min="1"
+                            class="mt-1 block w-full rounded-md p-3 border border-gray-300 focus:ring-blue-500 focus:border-blue-500">
                     </div>
                 </div>
-                <h4 class="text-lg font-semibold text-gray-300 pt-4 border-t border-gray-700">Available Troops</h4>
+
+                <h4 class="text-lg font-semibold text-gray-800 pt-4 border-t border-gray-200">Total Available Troops
+                </h4>
                 <div class="grid grid-cols-3 gap-4">
                     <div>
-                        <label for="available_infantry" class="block text-xs font-medium text-red-400">Infantry</label>
-                        <input type="number" id="available_infantry" min="0" class="mt-1 block w-full rounded-lg p-3">
+                        <label for="available_infantry" class="block text-sm font-medium text-gray-700">Infantry</label>
+                        <input type="number" id="available_infantry" min="0"
+                            class="mt-1 block w-full rounded-md p-3 border border-gray-300 focus:ring-blue-500 focus:border-blue-500">
                     </div>
                     <div>
-                        <label for="available_lancer" class="block text-xs font-medium text-blue-400">Lancer</label>
-                        <input type="number" id="available_lancer" min="0" class="mt-1 block w-full rounded-lg p-3">
+                        <label for="available_lancer" class="block text-sm font-medium text-gray-700">Lancer</label>
+                        <input type="number" id="available_lancer" min="0"
+                            class="mt-1 block w-full rounded-md p-3 border border-gray-300 focus:ring-blue-500 focus:border-blue-500">
                     </div>
                     <div>
-                        <label for="available_marksman" class="block text-xs font-medium text-yellow-400">Marksman</label>
-                        <input type="number" id="available_marksman" min="0" class="mt-1 block w-full rounded-lg p-3">
+                        <label for="available_marksman" class="block text-sm font-medium text-gray-700">Marksman</label>
+                        <input type="number" id="available_marksman" min="0"
+                            class="mt-1 block w-full rounded-md p-3 border border-gray-300 focus:ring-blue-500 focus:border-blue-500">
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Role Selection -->
-        <section class="p-6 bg-gray-800 rounded-xl shadow-lg">
-            <h3 class="text-xl font-bold text-white mb-4 flex items-center">
-                <i data-lucide="shield-half" class="w-5 h-5 mr-2 text-emerald-400"></i> Select Your Planning Role
+        <section class="p-6 bg-white rounded-md shadow-md">
+            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                <i data-lucide="shield-half" class="w-5 h-5 mr-2 text-grey-500"></i> Select Your Planning Role
             </h3>
             <div class="flex items-center space-x-6">
-                <label class="text-gray-200 flex items-center space-x-2 cursor-pointer">
-                    <input type="radio" name="rally_role" id="role_leader" value="LEADER" checked class="rounded-full text-emerald-500 focus:ring-emerald-500">
-                    <span class="font-semibold text-emerald-400">Rally Leader</span>
+                <label class="flex items-center space-x-2 cursor-pointer text-amber-500">
+                    <input type="radio" name="rally_role" id="role_leader" value="LEADER" checked class="rounded-full">
+                    <span class="font-semibold">Rally Leader</span>
                 </label>
-                <label class="text-gray-200 flex items-center space-x-2 cursor-pointer">
-                    <input type="radio" name="rally_role" id="role_joiner" value="JOINER" class="rounded-full text-blue-500 focus:ring-blue-500">
-                    <span class="font-semibold text-blue-400">Rally Joiner</span>
+                <label class="flex items-center space-x-2 cursor-pointer text-blue-500">
+                    <input type="radio" name="rally_role" id="role_joiner" value="JOINER" class="rounded-full">
+                    <span class="font-semibold">Rally Joiner</span>
                 </label>
             </div>
-            <p id="role_description" class="mt-4 text-sm text-gray-400 italic"></p>
+            <p id="role_description" class="mt-4 text-sm text-gray-600 italic"></p>
         </section>
 
-        <!-- Results (cards only) -->
-        <section id="results-container" class="card p-6 rounded-xl border-t-4 border-green-500">
-            <h2 class="text-2xl font-bold mb-4 text-green-400 flex items-center">
-                <i data-lucide="clipboard-list" class="w-6 h-6 mr-2"></i> Strategic March Plan
-            </h2>
+        <!-- Results -->
+        <section id="results-container" class="bg-white p-6 rounded-md shadow-md">
+            <h3 class="text-xl font-bold text-gray-900 mb-4 flex items-center">
+                <i data-lucide="calculator" class="w-5 h-5 mr-2"></i> Strategic March Plan
+            </h3>
 
-            <button onclick="calculateStrategy()" class="btn-primary w-full py-3 rounded-xl mt-4 font-extrabold text-lg">
+            <button onclick="calculateStrategy()"
+                class="w-full py-3 rounded-md mt-4 font-extrabold text-lg bg-gray-800 hover:bg-gray-600 text-white transition-colors">
                 Calculate Allocation
             </button>
 
@@ -121,5 +100,10 @@
     </main>
 
     <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.replace();
+    </script>
 </body>
+
 </html>
